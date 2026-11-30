@@ -12,13 +12,6 @@ app.use(cors())
 app.use(express.json())
 app.use('/api/users', userRoutes);
 
-app.get("/api/get", (req, res)=>{
-    res.status(200).json({
-        success: true,
-        message: "ok success"
-    })
-})
-
 app.listen(5001,()=>{
     console.log("Server running on port 5001")
 })

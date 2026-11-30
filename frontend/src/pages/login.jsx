@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import chennaiimg from '../assets/Chennai_Central.jpg'
 import {useLocation, useNavigate} from 'react-router-dom'
+import API from "../components/api"
+
 function Login(){
   const[logindata,setLogindata]=useState({
     email:"",
@@ -11,20 +13,22 @@ function Login(){
   const location = useLocation()
   //const[userdata, setUserdata] = useState("")
 
-  function onSubmit(e){
+  const onSubmit = async(e)=>{
     e.preventDefault();
-    const userdata = location.state
-    console.log(logindata)
-    console.log(userdata)
-    if(logindata.email===userdata.email && logindata.pass===userdata.pass){
-      alert("login Successful")
-      navigate("/dash",{state:logindata})
+    try{
+      const response = await API.post("/api/users/login",e)
+      if(response.data.success === true){
+        alert("Registration Successful")
+        navigate("/home",{state:e})
+      }
+      else{
+        alert("Registration failed")
+      }
     }
-    else{
-      alert("wrong credentials")
+    catch(error){
+      alert(error)
     }
   }
-
   function handleChanges(e){
     setLogindata({
       ...logindata,
