@@ -16,17 +16,17 @@ function Login(){
   const onSubmit = async(e)=>{
     e.preventDefault();
     try{
-      const response = await API.post("/api/users/login",e)
+      const response = await API.post("/api/users/login",logindata)
       if(response.data.success === true){
-        alert("Registration Successful")
-        navigate("/home",{state:e})
+        alert(response?.data?.message)
+        navigate("/home",{state:response.data.user})
       }
       else{
-        alert("Registration failed")
+        alert(response?.data?.message)
       }
     }
     catch(error){
-      alert(error)
+      alert(error.response?.data?.message)
     }
   }
   function handleChanges(e){

@@ -6,13 +6,7 @@ function Admin(){
 
         <>
         <Adminnav/>
-        <div>Content</div>
-        <div>Content</div>
-        <div>Content</div>
         <Outlet/>
-        <div>Content</div>
-        <div>Content</div>
-        <div>Content</div>
         </>
     )
 }

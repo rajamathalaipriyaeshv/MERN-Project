@@ -1,16 +1,19 @@
 const User = require("../models/userSchema")
+const bcrypt = require("bcrypt")
 
 const registerUser = async(req, res) =>{
     try{
         const { name, email, pass, age} = req.body
-        const existinguser = await User.find({email})
-        if(!name || !email || !pass || !age){
-            return res.status(400).json({
-                success: false,
-                message: "Field are missing",
-                data:error
-            })
-        }
+        const existinguser = await User.findOne( { email } )
+
+        // if(!name || !email || !pass || !age){
+        //     return res.status(400).json({
+        //         success: false,
+        //         message: "Field are missing",
+        //         data:error
+        //     })
+        // }
+
         if(existinguser){
             return res.status(409).json({
                 success: false,
@@ -19,10 +22,12 @@ const registerUser = async(req, res) =>{
             })
         }
 
+        const hpass = await bcrypt.hash(pass,10)
+
         const data = new User({
             name,
             email,
-            pass,
+            pass: hpass,
             age
         })
 
@@ -30,11 +35,26 @@ const registerUser = async(req, res) =>{
         
         res.status(200).json({
             success: true,
-            message: "Data stored successfully",
+            message: "Registration Successful",
             data: data
         })
 
     }catch(error){
+
+        if(error.message === "validationError"){
+            return res.status(400).json({
+                success: false,
+                message:error.message
+            })
+        }
+
+        if(error.code === 11000){
+            return res.status(409).json({
+                success: false,
+                message: "User already exist"
+            })
+        }
+
         res.status(500).json({
             success: false,
             message: "Registraiton failed",
@@ -46,14 +66,16 @@ const registerUser = async(req, res) =>{
 const loginUser = async(req,res)=>{
     try{
         const {email, pass} = req.body
-        const user = await User.find({email})
+        const user = await User.findOne({email})
         if(!user){
             return res.status(400).json({
                 success: false,
                 message: "User not found",
             })
         }
-        if(user.pass !== pass){
+        const validpass = await bcrypt.compare(pass,user.pass)
+        console.log(validpass)
+        if(!validpass){
             return res.status(400).json({
                 success: false,
                 message: "Wrong Password",
@@ -66,7 +88,6 @@ const loginUser = async(req,res)=>{
                 id:user._id,
                 name:user.name,
                 email:user.email,
-                pass:user.pass,
                 age:user.age
             }
         })
@@ -80,4 +101,21 @@ const loginUser = async(req,res)=>{
     }
 }
 
-module.exports = {registerUser, loginUser}
+const getUsers = async(req,res)=>{
+    try{
+        const users = await User.find().select("-pass")
+        res.status(200).json({
+            success: true,
+            message: "Data fetched",
+            data: users
+        })
+    }
+    catch{
+        res.status(500).json({
+            success: false,
+            message: "Failed to fetch"
+        })
+    }
+}
+
+module.exports = {registerUser, loginUser, getUsers}
