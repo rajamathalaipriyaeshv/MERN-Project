@@ -6,6 +6,7 @@ function Admin(){
 
         <>
         <Adminnav/>
+        <div className="w-fit mx-auto text-3xl my-5">ADMIN</div>
         <Outlet/>
         </>
     )

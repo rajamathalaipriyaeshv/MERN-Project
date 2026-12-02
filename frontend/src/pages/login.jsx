@@ -18,8 +18,9 @@ function Login(){
     try{
       const response = await API.post("/api/users/login",logindata)
       if(response.data.success === true){
+        localStorage.setItem("token", response.data.token)
         alert(response?.data?.message)
-        navigate("/home",{state:response.data.user})
+        navigate("/dash",{state:response.data.user})
       }
       else{
         alert(response?.data?.message)
