@@ -8,10 +8,11 @@ function Userdetails(){
         const getuser = async()=>{
             try{
                 const token = localStorage.getItem("token")
-                const response = await API.get("/api/users/getusers")
-                headers:{
-                    Authorization: `Bearer ${token}`  
-                }
+                const response = await API.get("/api/users/getusers",{
+                    headers:{
+                        Authorization: `Bearer ${token}`  
+                    }
+                })
                 if(response.data.success === true){
                     setUserdata(response.data.data);
                 }
@@ -41,11 +42,11 @@ function Userdetails(){
                 <tbody className="border-2">
                     {userdata.map((user,index)=>(
                         <tr key={user._id}>
-                            <td className="border-2">{index+1}</td>
-                            <td className="border-2">{user._id}</td>
-                            <td className="border-2">{user.name}</td>
-                            <td className="border-2">{user.email}</td>
-                            <td className="border-2">{user.age}</td>
+                            <td className="border-2 text-center">{index+1}</td>
+                            <td className="border-2 text-center">{user._id}</td>
+                            <td className="border-2 text-center">{user.name}</td>
+                            <td className="border-2 text-center">{user.email}</td>
+                            <td className="border-2 text-center">{user.age}</td>
                         </tr>
                     ))}
                 </tbody>

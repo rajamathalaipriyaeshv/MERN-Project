@@ -2,6 +2,7 @@ import { useState } from 'react'
 import chennaiimg from '../assets/Chennai_Central.jpg'
 import {useLocation, useNavigate} from 'react-router-dom'
 import API from "../components/api"
+import { jwtDecode } from "jwt-decode"
 
 function Login(){
   const[logindata,setLogindata]=useState({
@@ -16,11 +17,20 @@ function Login(){
   const onSubmit = async(e)=>{
     e.preventDefault();
     try{
-      const response = await API.post("/api/users/login",logindata)
+      const response = await API.post("/api/auth/login",logindata)
       if(response.data.success === true){
         localStorage.setItem("token", response.data.token)
-        alert(response?.data?.message)
-        navigate("/dash",{state:response.data.user})
+        const decode = jwtDecode(response.data.token)
+        console.log(response.data.token)
+        if(decode.role === "admin"){
+          alert(response?.data?.message)
+          navigate("/admin/dash",{state:response.data.user})
+        }
+        else{
+          alert(response?.data?.message)
+          navigate("/dash",{state:response.data.user})
+
+        }
       }
       else{
         alert(response?.data?.message)
