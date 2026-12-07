@@ -2,7 +2,7 @@ const User = require("../models/userSchema")
 const bcrypt = require("bcrypt")
 const jwt = require("jsonwebtoken")
 
-const registerUser = async(req, res) =>{
+const registerUser = async(req, res, next) =>{
     try{
         const { name, email, pass, age} = req.body
         const existinguser = await User.findOne( { email } )
@@ -60,7 +60,7 @@ const registerUser = async(req, res) =>{
     }
 }
 
-const loginUser = async(req,res)=>{
+const loginUser = async(req,res,next)=>{
 
     try{
         const {email, pass} = req.body
@@ -104,5 +104,6 @@ const loginUser = async(req,res)=>{
         next(error)
     }
 }
+
 
 module.exports = {registerUser, loginUser}

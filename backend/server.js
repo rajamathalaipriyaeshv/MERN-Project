@@ -9,6 +9,7 @@ connectDB()
 const userRoutes = require("./routes/userRoutes")
 const authRoutes = require("./routes/authRoutes")
 const errorhandling = require("./middleware/errorhandlingmiddleware")
+const ratelimit = require("./middleware/ratelimitmiddleware")
 
 const app = express()
 
@@ -35,8 +36,9 @@ const corsOptions = {
 app.use(cors(corsOptions))
 app.use(express.json())
 
+app.use(ratelimit)
 app.use('/api/users', userRoutes);
-app.use('/api/auth', authRoutes)
+app.use('/api/auth', ratelimit, authRoutes)
 app.use(errorhandling)
 
 app.listen(5001,()=>{
