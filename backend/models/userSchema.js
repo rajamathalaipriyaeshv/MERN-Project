@@ -27,6 +27,10 @@ const userSchema = new mongoose.Schema({
     role:{
         type: String,
         default: "user"
+    },
+    profilekey:{
+        type: String,
+        default: null
     }
 })
 

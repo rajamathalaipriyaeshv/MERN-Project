@@ -10,7 +10,7 @@ function Userdetails(){
                 const token = localStorage.getItem("token")
                 const response = await API.get("/api/users/getusers",{
                     headers:{
-                        Authorization: `Bearer ${token}`  
+                        Authorization: `Bearer ${token}`
                     }
                 })
                 if(response.data.success === true){
@@ -51,8 +51,6 @@ function Userdetails(){
                     ))}
                 </tbody>
             </table>
-
-
         </>
     )
 }
