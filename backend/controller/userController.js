@@ -76,7 +76,7 @@ const updateUser = async(req,res,next)=>{
     }
 }
 
-const uploadProfilePhoto = async (req, res) => {
+const uploadProfilePhoto = async (req, res, next) => {
     try {
         // Check whether an image was uploaded
         if (!req.file) {
@@ -127,7 +127,7 @@ const uploadProfilePhoto = async (req, res) => {
     }
 };
 
-const getProfilePhoto = async (req, res) => {
+const getProfilePhoto = async (req, res, next) => {
     try {
         // Find the authenticated user's document
         const user = await User.findById(req.user.id);
