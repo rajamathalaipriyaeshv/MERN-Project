@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerschema } from "../components/FormSchema/registerschema";
@@ -59,6 +59,9 @@ function Register() {
 
         <button type="submit" className="self-center w-60 bg-gray-600 text-white rounded-sm px-2 py-1 mb-3 hover:bg-gray-800 border border-slate-400">Submit</button>
       </form>
+      <p className="mt-5 w-78 mx-auto mb-10">
+        Already have an account? <Link to="/login" className="p-1 hover:underline hover:text-blue-600">Login</Link>
+      </p>
     </>
   );
 }

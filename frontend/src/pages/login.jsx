@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import chennaiimg from '../assets/Chennai_Central.jpg'
-import {useLocation, useNavigate} from 'react-router-dom'
+import {Link, useLocation, useNavigate} from 'react-router-dom'
 import API from "../components/api"
 import { jwtDecode } from "jwt-decode"
 
@@ -71,6 +71,9 @@ function Login(){
 
     <button className="self-center bg-gray-600 w-60 text-white rounded-sm px-2 py-1 hover:bg-gray-800 border border-slate-400">Submit</button>
     </form>
+    <p className="mt-5 w-75 mx-auto">
+      Don't have an account? <Link to="/register" className="p-1 hover:underline hover:text-blue-600">Register</Link>
+    </p>
     <br />
     <br />
     </>
