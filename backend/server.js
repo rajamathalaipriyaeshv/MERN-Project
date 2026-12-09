@@ -18,7 +18,7 @@ const app = express()
 
 const allowedorigin = [
     "http://localhost:5173",
-    "mern-project-nu-two.vercel.app"
+    "https://mern-project-nu-two.vercel.app"
 ]
 
 const corsOptions = {
