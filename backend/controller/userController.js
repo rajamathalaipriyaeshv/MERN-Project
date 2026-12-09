@@ -106,7 +106,7 @@ const uploadProfilePhoto = async (req, res, next) => {
         const updatedUser = await User.findByIdAndUpdate(
             req.user.id,
             {
-                profilePhotoKey: fileName
+                profilePhoto: fileName
             },
             {
                 new: true
@@ -144,7 +144,7 @@ const getProfilePhoto = async (req, res, next) => {
         }
         
         // Check whether the user has uploaded a photo
-        if (!user.profilePhotoKey) {
+        if (!user.profilePhoto) {
             return res.status(404).json({
                 success: false,
                 message: "Profile photo not found"
@@ -154,7 +154,7 @@ const getProfilePhoto = async (req, res, next) => {
         // Create a command to retrieve the S3 object
         const command = new GetObjectCommand({
             Bucket: process.env.AWS_S3_BUCKET_NAME,
-            Key: user.profilePhotoKey
+            Key: user.profilePhoto
         });
         
         // Generate a temporary URL valid for one hour
